@@ -1,0 +1,45 @@
+# Environment variables
+.env
+*.env
+.env.local
+.env.*.local
+
+# Virtual environments
+vdjango/
+venv/
+env/
+ENV/
+virtualenv/
+virtualenvs/
+
+# Django
+*.sqlite3
+*.log
+db.sqlite3
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Static files
+staticfiles/
+media/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build and deployment
+build/
+dist/
+*.egg-info/
+.installed.cfg
+
+# Render specific
+.render/

@@ -1,0 +1,55 @@
+{% extends "qr_app/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="qr-form">
+            <h1 class="text-center mb-4">
+                <i class="fas fa-qrcode"></i> Generador de QR
+            </h1>
+            
+            {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+            {% endif %}
+            
+            <form method="post" action="{% url 'generar_qr' %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="url" class="form-label">URL para generar el código QR</label>
+                    <input type="url" class="form-control" id="url" name="url" 
+                           placeholder="https://ejemplo.com" required>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="color" class="form-label">Color del código</label>
+                        <input type="color" class="form-control form-control-color" 
+                               id="color" name="color" value="#000000" title="Elige el color">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="fondo" class="form-label">Color de fondo</label>
+                        <input type="color" class="form-control form-control-color" 
+                               id="fondo" name="fondo" value="#ffffff" title="Elige el color de fondo">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-bolt"></i> Generar QR
+                </button>
+            </form>
+            
+            <div class="mt-4">
+                <h5>Instrucciones:</h5>
+                <ol>
+                    <li>Ingresa la URL que deseas convertir en código QR</li>
+                    <li>Selecciona los colores (opcional)</li>
+                    <li>Haz clic en "Generar QR"</li>
+                    <li>El código QR se descargará automáticamente</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
