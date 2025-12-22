@@ -2,6 +2,8 @@
 
 Una aplicación web simple construida con Django que permite generar códigos QR para cualquier URL. No requiere base de datos y se puede desplegar fácilmente en Render.
 
+🔗 Demo: https://qr-generator-on-render.onrender.com
+
 ## 🚀 Características
 
 - ✅ Genera códigos QR para cualquier URL
